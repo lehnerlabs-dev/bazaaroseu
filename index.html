@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bazaar.oseu — Bazar Regido Inteiramente pelo Acaso</title>
+  <style>
+    :root {
+      --nav-dark: #170b24;
+      --nav-mid: #261238;
+      --nav-light: #3a1d54;
+      --bg-page: #110819;
+      --bg-card: #1d1029;
+      --bg-stage: #170c22;
+      --text-main: #f3ecfb;
+      --text-muted: #ad96c9;
+      --link-teal: #5fe3c3;
+      --link-hover: #ff5fa0;
+      --accent-magenta: #ff2e92;
+      --search-amber: #ffcf4d;
+      --search-amber-hover: #ffd96e;
+      --btn-yellow: #ffcf4d;
+      --btn-yellow-hover: #ffd96e;
+      --btn-yellow-border: #d9a92b;
+      --btn-orange: #ff5fa0;
+      --btn-orange-hover: #ff3f8d;
+      --badge-best: #ff5fa0;
+      --badge-choice: #3a1d54;
+      --badge-deal: #7c2bd1;
+      --luck-purple: #b388ff;
+      --border-soft: #3a1d54;
+      --star-gold: #ffcf4d;
+      --success-green: #33e6b0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Top Navigation */
+    .header-top {
+      background-color: var(--nav-dark);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .brand-btn:hover {
+      border-color: var(--accent-magenta);
+    }
+
+    .brand-wordmark {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .brand-tld {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--accent-magenta);
+      margin-left: 1px;
+    }
+
+    .brand-crack {
+      width: 78px;
+      height: 14px;
+      margin-top: 2px;
+    }
+
+    .deliver-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .deliver-box:hover {
+      border-color: var(--accent-magenta);
+    }
+
+    .deliver-small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .deliver-bold {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Search Bar */
+    .search-form {
+      flex: 1 1 320px;
+      display: flex;
+      height: 40px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid transparent;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--accent-magenta);
+    }
+
+    .search-select {
+      background-color: #ece3f7;
+      color: #2a1640;
+      border: none;
+      border-right: 1px solid #d2c3e8;
+      padding: 0 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      max-width: 160px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      padding: 0 12px;
+      font-size: 0.92rem;
+      color: #1d1029;
+      outline: none;
+      min-width: 120px;
+    }
+
+    .search-submit {
+      background-color: var(--search-amber);
+      border: none;
+      width: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--nav-dark);
+      transition: background-color 0.15s ease;
+    }
+
+    .search-submit:hover {
+      background-color: var(--search-amber-hover);
+    }
+
+    /* Right Nav Controls */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      color: #ffffff;
+      padding: 5px 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-magenta);
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+    }
+
+    .cart-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--nav-dark);
+      color: var(--accent-magenta);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0 3px;
+      line-height: 1;
+    }
+
+    /* Secondary Nav */
+    .header-sub {
+      background-color: var(--nav-mid);
+      color: #ffffff;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cat-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #ffffff;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-pill:hover {
+      border-color: #ffffff;
+    }
+
+    .cat-pill.active {
+      border-color: var(--accent-magenta);
+      color: var(--search-amber);
+      font-weight: 700;
+    }
+
+    .sub-tagline {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Promo Banner */
+    .promo-banner {
+      background: linear-gradient(120deg, #1a0e28 0%, #2a1640 55%, #3a1d54 100%);
+      color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--accent-magenta);
+    }
+
+    .promo-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .promo-eyebrow {
+      display: inline-block;
+      background-color: var(--badge-deal);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-bottom: 6px;
+    }
+
+    .promo-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .promo-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .promo-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .promo-cta {
+      background-color: var(--btn-yellow);
+      color: #1d1029;
+      border: 1px solid var(--btn-yellow-border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .promo-cta:hover {
+      background-color: var(--btn-yellow-hover);
+    }
+
+    .promo-ghost {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #6b5a85;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .promo-ghost:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Main Content */
+    .main-wrap {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+      flex: 1;
+    }
+
+    .results-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .results-count strong {
+      color: var(--link-hover);
+    }
+
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-select {
+      background-color: #261238;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 6px 20px rgba(255, 46, 146, 0.18);
+      transform: translateY(-2px);
+      border-color: var(--accent-magenta);
+    }
+
+    .product-card.hidden {
+      display: none;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-best { background-color: var(--badge-best); }
+    .badge-choice { background-color: var(--badge-choice); border: 1px solid var(--luck-purple); }
+    .badge-deal { background-color: var(--badge-deal); }
+
+    .card-stage {
+      background-color: var(--bg-stage);
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-stage svg {
+      width: 120px;
+      height: 120px;
+      max-width: 100%;
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .card-title-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .card-title-btn:hover {
+      color: var(--link-hover);
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .stars {
+      color: var(--star-gold);
+      letter-spacing: 1px;
+      font-size: 0.88rem;
+    }
+
+    .review-count {
+      color: var(--link-teal);
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-bottom: 4px;
+    }
+
+    .price-sym {
+      font-size: 0.78rem;
+      position: relative;
+      top: -6px;
+      margin-right: 1px;
+      color: var(--text-muted);
+    }
+
+    .price-whole {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--search-amber);
+    }
+
+    .price-cents {
+      font-size: 0.78rem;
+      font-weight: 600;
+      position: relative;
+      top: -6px;
+      color: var(--search-amber);
+    }
+
+    .luck-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .luck-tag {
+      font-weight: 800;
+      color: var(--luck-purple);
+      font-style: italic;
+    }
+
+    .luck-die {
+      font-weight: 900;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      background-color: var(--btn-yellow);
+      border: 1px solid var(--btn-yellow-border);
+      color: #1d1029;
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-add:hover {
+      background-color: var(--btn-yellow-hover);
+    }
+
+    .btn-info {
+      background-color: var(--nav-mid);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-info:hover {
+      background-color: var(--nav-light);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 36px 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h2 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    .back-top-btn {
+      width: 100%;
+      background-color: var(--nav-light);
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .back-top-btn:hover {
+      background-color: #4c2b6e;
+    }
+
+    .footer-main {
+      background-color: var(--nav-mid);
+      color: #d8c9ea;
+      padding: 28px 16px;
+    }
+
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px;
+      font-size: 0.82rem;
+    }
+
+    .footer-col h3 {
+      color: #ffffff;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      color: #d8c9ea;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      padding: 0;
+    }
+
+    .footer-link-btn:hover {
+      text-decoration: underline;
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      background-color: var(--nav-dark);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+    }
+
+    /* Modals & Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 16, 0.68);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-head {
+      background: var(--nav-mid);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+
+    .close-btn:hover {
+      background: var(--nav-light);
+    }
+
+    .modal-content {
+      padding: 18px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .modal-art {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-art svg {
+      width: 115px;
+      height: 115px;
+    }
+
+    .modal-specs {
+      margin: 10px 0 12px;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .modal-review {
+      background: var(--bg-stage);
+      border-left: 3px solid var(--accent-magenta);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-review strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 16, 0.62);
+      z-index: 110;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .cart-item-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--link-hover);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      background: var(--nav-mid);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .qty-btn:hover {
+      background: var(--nav-light);
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--link-teal);
+      font-size: 0.78rem;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .remove-btn:hover {
+      text-decoration: underline;
+      color: var(--link-hover);
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border-soft);
+      padding: 16px;
+      background: var(--nav-mid);
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background-color: var(--btn-orange);
+      border: 1px solid #c73a73;
+      color: #1d1029;
+      padding: 10px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-checkout:hover {
+      background-color: var(--btn-orange-hover);
+    }
+
+    .checkout-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-checkout-alt {
+      background-color: var(--nav-mid);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .btn-checkout-alt:hover {
+      background-color: var(--nav-light);
+    }
+
+    .checkout-confirm {
+      background: var(--bg-stage);
+      border: 1px solid var(--success-green);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .checkout-confirm h3 {
+      color: var(--success-green);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--nav-dark);
+      color: #ffffff;
+      border: 1px solid var(--accent-magenta);
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 150;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sub-tagline {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .deliver-box, .hide-sm {
+        display: none;
+      }
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="topo">
+    <div class="header-top">
+      <button type="button" class="brand-btn" id="brandResetBtn" aria-label="Voltar para todos os produtos">
+        <span class="brand-wordmark">bazaar<span class="brand-tld">.oseu</span></span>
+        <svg class="brand-crack" viewBox="0 0 90 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 8 L22 3 L26 11 L40 2 L46 13 L62 4 L68 10 L86 6" stroke="#ff2e92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="deliver-box" id="deliverInfoBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/>
+          <circle cx="12" cy="9.5" r="2.5"/>
+        </svg>
+        <span>
+          <span class="deliver-small">Acessível via</span>
+          <span class="deliver-bold">.com (clearnet) e .onion (Tor v3)</span>
+        </span>
+      </button>
+
+      <form class="search-form" id="searchForm">
+        <select class="search-select" id="searchCatSelect" aria-label="Categoria de busca">
+          <option value="Todos">Todos</option>
+          <option value="Dermocosméticos">Dermocosméticos</option>
+          <option value="Mercearia">Mercearia</option>
+          <option value="Turismo Espacial">Turismo Espacial</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Pet Shop">Pet Shop</option>
+          <option value="Casa &amp; Clima">Casa &amp; Clima</option>
+          <option value="Eletrônicos">Eletrônicos</option>
+          <option value="Livros">Livros</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Jogos de Azar">Jogos de Azar</option>
+          <option value="Ocultismo">Ocultismo</option>
+          <option value="Papelaria & Afins">Papelaria &amp; Afins</option>
+        </select>
+        <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar itens regidos pelo azar na bazaar.oseu...">
+        <button type="submit" class="search-submit" aria-label="Pesquisar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-btn hide-sm" id="accountBtn">
+          <span class="deliver-small">Olá, Anônimo</span>
+          <span class="deliver-bold">Conta Inexistente</span>
+        </button>
+        <button type="button" class="nav-btn hide-sm" id="ordersBtn">
+          <span class="deliver-small">Devoluções</span>
+          <span class="deliver-bold">e Arrependimentos</span>
+        </button>
+        <button type="button" class="nav-btn cart-btn" id="openCartBtn" aria-label="Abrir carrinho">
+          <span class="cart-icon-wrap">
+            <svg width="30" height="26" viewBox="0 0 32 28" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 4h5l3.2 14h14.5l3-10H8.5"/>
+              <circle cx="12" cy="24" r="2" fill="#ffffff"/>
+              <circle cx="23" cy="24" r="2" fill="#ffffff"/>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </span>
+          <span class="deliver-bold">Carrinho</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-sub" aria-label="Categorias">
+      <div class="cat-strip" id="catStrip">
+        <button type="button" class="cat-pill active" data-cat="Todos">Todos (24)</button>
+        <button type="button" class="cat-pill" data-cat="Dermocosméticos">Dermocosméticos</button>
+        <button type="button" class="cat-pill" data-cat="Mercearia">Mercearia</button>
+        <button type="button" class="cat-pill" data-cat="Turismo Espacial">Turismo Espacial</button>
+        <button type="button" class="cat-pill" data-cat="Eletrônicos">Eletrônicos</button>
+        <button type="button" class="cat-pill" data-cat="Pet Shop">Pet Shop</button>
+        <button type="button" class="cat-pill" data-cat="Casa & Clima">Casa &amp; Clima</button>
+        <button type="button" class="cat-pill" data-cat="Livros">Livros</button>
+        <button type="button" class="cat-pill" data-cat="Bebidas">Bebidas</button>
+        <button type="button" class="cat-pill" data-cat="Saúde">Saúde</button>
+        <button type="button" class="cat-pill" data-cat="Jogos de Azar">Jogos de Azar</button>
+        <button type="button" class="cat-pill" data-cat="Ocultismo">Ocultismo</button>
+        <button type="button" class="cat-pill" data-cat="Papelaria & Afins">Papelaria &amp; Afins</button>
+      </div>
+      <span class="sub-tagline">Entrega via Circuito Rendezvous • Zero cookies, zero entusiasmo, zero garantias</span>
+    </nav>
+  </header>
+
+  <section class="promo-banner">
+    <div class="promo-inner">
+      <div>
+        <span class="promo-eyebrow">Oferta Regida Pelo Acaso</span>
+        <h1 class="promo-title">Semana da Sorte Reversa — Frete grátis para quem já desistiu de esperar</h1>
+        <p class="promo-desc">24 itens cuidadosamente escolhidos para decepcionar com extremo profissionalismo. 100% autocontido, zero recursos externos, compatível com Tor.</p>
+      </div>
+      <div class="promo-actions">
+        <button type="button" class="promo-cta" id="filterBestBtn">Ver Mais Vendidos</button>
+        <button type="button" class="promo-ghost" id="resetFiltersBtn">Mostrar todos (24)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="results-bar">
+      <div class="results-count" id="resultsCount">Mostrando <strong>1–24 de 24</strong> resultados regidos pelo azar</div>
+      <div class="sort-wrap">
+        <label for="sortSelect">Ordenar por:</label>
+        <select id="sortSelect" class="sort-select">
+          <option value="featured">Destaques</option>
+          <option value="price-asc">Preço: menor para maior</option>
+          <option value="price-desc">Preço: maior para menor</option>
+          <option value="rating-desc">Melhor avaliação dos clientes</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+      <!-- 1 -->
+      <article class="product-card" data-id="1" data-cat="Dermocosméticos" data-price="189.90" data-rating="4.9" data-best="true">
+        <span class="card-badge badge-best">Mais Vendido</span>
+        <div class="card-stage" data-open="1">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Protetor Solar para Vampiros">
+            <rect x="38" y="26" width="44" height="74" rx="8" fill="#241334" stroke="#0e0616" stroke-width="2.5"/>
+            <rect x="48" y="14" width="24" height="14" rx="3" fill="#ff2e92" stroke="#0e0616" stroke-width="2"/>
+            <circle cx="60" cy="54" r="14" fill="#ffcf4d"/>
+            <line x1="48" y1="42" x2="72" y2="66" stroke="#ff2e92" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="60" y="84" text-anchor="middle" fill="#f3ecfb" font-size="9" font-weight="700" font-family="sans-serif">FPS 10.000</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Dermocosméticos</span>
+          <button type="button" class="card-title-btn" data-open="1">Protetor Solar FPS 10.000 para Vampiros (200 ml)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">1.428</span></div>
+          <p class="card-desc">Fórmula mineral opaca à base de argamassa leve e cinza vulcânica. Permite até 4 minutos ao meio-dia antes da combustão espontânea.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">189</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Receba <strong>após o pôr do sol</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="1">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="1">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="product-card" data-id="2" data-cat="Mercearia" data-price="64.50" data-rating="4.7" data-best="false">
+        <span class="card-badge badge-choice">Escolha do Subsolo</span>
+        <div class="card-stage" data-open="2">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Comida Vegana para Zumbis">
+            <rect x="28" y="20" width="64" height="82" rx="6" fill="#2a1640" stroke="#170c22" stroke-width="2.5"/>
+            <rect x="35" y="34" width="50" height="46" rx="4" fill="#d8c9ea"/>
+            <path d="M46 56 C46 46, 58 44, 60 52 C62 44, 74 46, 74 56 C74 66, 65 70, 60 68 C55 70, 46 66, 46 56 Z" fill="#b388ff" stroke="#170c22" stroke-width="2"/>
+            <text x="60" y="92" text-anchor="middle" fill="#f3ecfb" font-size="8.5" font-weight="700" font-family="sans-serif">100% SOJA</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Mercearia</span>
+          <button type="button" class="card-title-btn" data-open="2">Comida Vegana Gourmet para Zumbis — Sabor Tofucórtex (1 kg)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">892</span></div>
+          <p class="card-desc">Proteína texturizada de soja moldada em formato cerebral. 100% livre de crueldade contra humanos. Validade: irrelevante.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">64</span><span class="price-cents">,50</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Frete GRÁTIS para cemitérios</span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="2">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="2">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="product-card" data-id="3" data-cat="Turismo Espacial" data-price="4990.00" data-rating="4.2" data-best="false">
+        <div class="card-stage" data-open="3">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Passagem para a Lua">
+            <circle cx="60" cy="60" r="34" fill="#261238" stroke="#0e0616" stroke-width="2.5"/>
+            <circle cx="50" cy="48" r="6" fill="#3a1d54"/>
+            <circle cx="70" cy="66" r="4" fill="#3a1d54"/>
+            <circle cx="60" cy="78" r="5" fill="#3a1d54"/>
+            <path d="M24 60 L10 54 L14 68 Z" fill="#ff2e92"/>
+            <text x="60" y="63" text-anchor="middle" fill="#ffcf4d" font-size="9" font-weight="700" font-family="sans-serif">SÓ IDA</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Turismo Espacial</span>
+          <button type="button" class="card-title-btn" data-open="3">Passagem Aérea Econômica para a Lua (Somente Ida)</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">314</span></div>
+          <p class="card-desc">Assento do meio, sem bagagem despachada e sem retorno previsto. Serviço de bordo inclui 1 (um) amendoim embalado a vácuo.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">4.990</span><span class="price-cents">,00</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Remarcação <strong>indisponível</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="3">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="3">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="product-card" data-id="4" data-cat="Bebidas" data-price="49.90" data-rating="4.8" data-best="true">
+        <span class="card-badge badge-best">Mais Vendido</span>
+        <div class="card-stage" data-open="4">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Água Desidratada em Pó">
+            <rect x="40" y="24" width="40" height="76" rx="6" fill="#1d1029" stroke="#0e0616" stroke-width="2.5"/>
+            <rect x="46" y="36" width="28" height="52" rx="3" fill="#5fe3c3" opacity="0.18"/>
+            <text x="60" y="58" text-anchor="middle" fill="#5fe3c3" font-size="8" font-weight="700" font-family="sans-serif">H2O</text>
+            <text x="60" y="70" text-anchor="middle" fill="#5fe3c3" font-size="8" font-weight="700" font-family="sans-serif">PÓ</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Bebidas</span>
+          <button type="button" class="card-title-btn" data-open="4">Água Desidratada em Pó — Pote Econômico (500 g)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">3.105</span></div>
+          <p class="card-desc">Basta adicionar 1 litro de água filtrada para obter exatamente 1 litro de água em temperatura ambiente. Zero calorias e zero sentido.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">49</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Rendimento <strong>proporcional à fé</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="4">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="4">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="product-card" data-id="5" data-cat="Pet Shop" data-price="37.00" data-rating="4.6" data-best="false">
+        <div class="card-stage" data-open="5">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Coleira para Peixe Dourado">
+            <ellipse cx="55" cy="60" rx="28" ry="18" fill="#ffcf4d"/>
+            <path d="M83 60 L96 50 L96 70 Z" fill="#ffcf4d"/>
+            <circle cx="40" cy="56" r="3" fill="#0e0616"/>
+            <path d="M30 60 C20 56, 14 64, 8 60" stroke="#b388ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Pet Shop</span>
+          <button type="button" class="card-title-btn" data-open="5">Coleira Ajustável para Peixe Dourado (Guia 1,5 m)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">519</span></div>
+          <p class="card-desc">Leve seu peixe para passear sem constrangimentos. Fivela em aço inoxidável resistente à umidade e ao julgamento dos vizinhos.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">37</span><span class="price-cents">,00</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Aquário <strong>não incluso</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="5">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="5">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="product-card" data-id="6" data-cat="Casa & Clima" data-price="129.00" data-rating="3.9" data-best="false">
+        <div class="card-stage" data-open="6">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Guarda-Chuva com Teto Solar">
+            <path d="M20 54 A40 40 0 0 1 100 54 Z" fill="#3a1d54" stroke="#0e0616" stroke-width="2.5"/>
+            <ellipse cx="60" cy="54" rx="14" ry="10" fill="#170c22"/>
+            <line x1="60" y1="54" x2="60" y2="104" stroke="#b388ff" stroke-width="3"/>
+            <path d="M60 104 C66 104, 66 110, 60 110" stroke="#b388ff" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Casa &amp; Clima</span>
+          <button type="button" class="card-title-btn" data-open="6">Guarda-Chuva Executivo com Teto Solar Panorâmico</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">741</span></div>
+          <p class="card-desc">Abertura superior de 28 cm para apreciar a chuva caindo diretamente sobre sua cabeça com design sóbrio e corporativo.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">129</span><span class="price-cents">,00</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Cabelo <strong>encharcado garantido</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="6">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="6">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="product-card" data-id="7" data-cat="Eletrônicos" data-price="84.90" data-rating="4.5" data-best="false">
+        <div class="card-stage" data-open="7">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Wi-Fi Engarrafado">
+            <rect x="46" y="20" width="28" height="80" rx="10" fill="#170c22" stroke="#0e0616" stroke-width="2.5"/>
+            <rect x="52" y="12" width="16" height="12" rx="3" fill="#5fe3c3"/>
+            <path d="M52 70 a10 10 0 0 1 16 0" stroke="#5fe3c3" stroke-width="2.4" fill="none"/>
+            <path d="M48 78 a16 16 0 0 1 24 0" stroke="#5fe3c3" stroke-width="2.4" fill="none"/>
+            <circle cx="60" cy="86" r="2.4" fill="#5fe3c3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Eletrônicos</span>
+          <button type="button" class="card-title-btn" data-open="7">Sinal de Wi-Fi Engarrafado 5 GHz Orgânico (300 ml)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">2.044</span></div>
+          <p class="card-desc">Colhido manualmente em cafeterias movimentadas. Destampe perto do roteador para ganhar até 2 segundos de falsa esperança.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">84</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Senha <strong>não necessária</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="7">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="7">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="product-card" data-id="8" data-cat="Livros" data-price="58.00" data-rating="4.9" data-best="false">
+        <div class="card-stage" data-open="8">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Manual de Como Ler Este Manual">
+            <rect x="32" y="22" width="56" height="76" rx="4" fill="#ffcf4d"/>
+            <rect x="32" y="22" width="10" height="76" fill="#d9a92b"/>
+            <text x="62" y="58" text-anchor="middle" fill="#1d1029" font-size="8" font-weight="700" font-family="sans-serif">COMO</text>
+            <text x="62" y="70" text-anchor="middle" fill="#1d1029" font-size="8" font-weight="700" font-family="sans-serif">LER</text>
+            <text x="62" y="82" text-anchor="middle" fill="#1d1029" font-size="8" font-weight="700" font-family="sans-serif">ISTO</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Livros</span>
+          <button type="button" class="card-title-btn" data-open="8">Manual de Instruções de Como Ler Este Manual (Capa Comum)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">612</span></div>
+          <p class="card-desc">420 páginas explicando, passo a passo, como segurar o livro e virar a página seguinte. Prefácio escrito por alguém ainda na página 3.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">58</span><span class="price-cents">,00</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>ISBN <strong>inexistente</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="8">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="8">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="product-card" data-id="9" data-cat="Casa & Clima" data-price="114.90" data-rating="4.8" data-best="true">
+        <span class="card-badge badge-best">Mais Vendido</span>
+        <div class="card-stage" data-open="9">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Despertador Silencioso">
+            <circle cx="60" cy="60" r="34" fill="#1d1029" stroke="#0e0616" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="26" fill="#261238"/>
+            <line x1="60" y1="60" x2="60" y2="42" stroke="#b388ff" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="60" y1="60" x2="74" y2="60" stroke="#b388ff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="40" cy="32" r="6" fill="#3a1d54"/>
+            <circle cx="80" cy="32" r="6" fill="#3a1d54"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Casa &amp; Clima</span>
+          <button type="button" class="card-title-btn" data-open="9">Despertador Silencioso Ultra-Quiet para Sono Profundo</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">1.870</span></div>
+          <p class="card-desc">Não emite som, não vibra e não acende nenhuma luz no horário programado. Garante 100% de paz matinal e atrasos consistentes.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">114</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Função soneca: <strong>eterna</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="9">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="9">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="product-card" data-id="10" data-cat="Eletrônicos" data-price="72.90" data-rating="4.1" data-best="false">
+        <div class="card-stage" data-open="10">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Adaptador USB-C para Mangueira">
+            <rect x="24" y="52" width="36" height="16" rx="3" fill="#5fe3c3"/>
+            <rect x="60" y="48" width="34" height="24" rx="6" fill="#3a1d54" stroke="#0e0616" stroke-width="2"/>
+            <circle cx="77" cy="60" r="6" fill="#170c22"/>
+            <text x="60" y="94" text-anchor="middle" fill="#5fe3c3" font-size="8" font-weight="700" font-family="sans-serif">40 L/MIN</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Eletrônicos</span>
+          <button type="button" class="card-title-btn" data-open="10">Adaptador USB-C para Mangueira de Jardim (Alta Vazão)</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">408</span></div>
+          <p class="card-desc">Transfere até 40 litros por minuto diretamente para a porta de carregamento do notebook. Garantia anulada antes da abertura.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">72</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Superaquecimento: <strong>resolvido</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="10">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="10">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="product-card" data-id="11" data-cat="Pet Shop" data-price="29.90" data-rating="5.0" data-best="false">
+        <div class="card-stage" data-open="11">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Pedra de Estimação">
+            <ellipse cx="60" cy="72" rx="32" ry="22" fill="#4c2b6e" stroke="#0e0616" stroke-width="2.5"/>
+            <circle cx="50" cy="66" r="3" fill="#0e0616"/>
+            <circle cx="70" cy="66" r="3" fill="#0e0616"/>
+            <path d="M50 80 Q60 86 70 80" stroke="#0e0616" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Pet Shop</span>
+          <button type="button" class="card-title-btn" data-open="11">Pedra de Estimação Recondicionada (Seminova, Adestrada)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">4.210</span></div>
+          <p class="card-desc">Já treinada para ficar parada. Pode apresentar pequenas marcas de existência geológica. Não requer ração, vacinas nem afeto.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">29</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Obediência: <strong>10/10</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="11">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="11">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="product-card" data-id="12" data-cat="Saúde" data-price="99.90" data-rating="4.9" data-best="true">
+        <span class="card-badge badge-best">Mais Vendido</span>
+        <div class="card-stage" data-open="12">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Paciência em Cápsulas">
+            <rect x="34" y="30" width="52" height="64" rx="6" fill="#1d1029" stroke="#0e0616" stroke-width="2.5"/>
+            <rect x="34" y="30" width="52" height="18" fill="#ff2e92"/>
+            <text x="60" y="43" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" font-family="sans-serif">PACIÊNCIA</text>
+            <text x="60" y="76" text-anchor="middle" fill="#ad96c9" font-size="22" font-weight="800" font-family="sans-serif">0</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Saúde</span>
+          <button type="button" class="card-title-btn" data-open="12">Paciência em Cápsulas — Caixa Lacrada com 0 Unidades</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">5.390</span></div>
+          <p class="card-desc">Embalagem profissional contendo absolutamente nada. Desenvolvida para reuniões às 8h de segunda-feira que poderiam ser um e-mail.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">99</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Venda <strong>livre, sem receita</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="12">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="12">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="product-card" data-id="13" data-cat="Ocultismo" data-price="79.90" data-rating="4.4" data-best="false">
+        <div class="card-stage" data-open="13">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Baralho de Tarô Só Com a Morte">
+            <rect x="38" y="20" width="30" height="48" rx="4" fill="#170c22" stroke="#ff2e92" stroke-width="2"/>
+            <rect x="48" y="30" width="30" height="48" rx="4" fill="#170c22" stroke="#ff2e92" stroke-width="2"/>
+            <rect x="58" y="42" width="30" height="48" rx="4" fill="#261238" stroke="#ffcf4d" stroke-width="2"/>
+            <circle cx="73" cy="60" r="7" fill="#f3ecfb"/>
+            <path d="M68 70 L78 70" stroke="#f3ecfb" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="73" y="88" text-anchor="middle" fill="#ffcf4d" font-size="7" font-weight="700" font-family="sans-serif">XIII</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Ocultismo</span>
+          <button type="button" class="card-title-btn" data-open="13">Baralho de Tarô Só Com a Carta da Morte (78 Cópias Idênticas)</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">733</span></div>
+          <p class="card-desc">Edição de colecionador com as 78 cartas sendo exatamente a mesma: A Morte, de frente. Qualquer tiragem resulta no mesmo conselho profundo.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">79</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Guia de interpretação: <strong>dispensável</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="13">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="13">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="product-card" data-id="14" data-cat="Jogos de Azar" data-price="24.90" data-rating="4.6" data-best="false">
+        <span class="card-badge badge-deal">Oferta Amaldiçoada</span>
+        <div class="card-stage" data-open="14">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Dado Viciado Sempre 1">
+            <rect x="34" y="34" width="52" height="52" rx="8" fill="#f3ecfb" stroke="#0e0616" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="7" fill="#ff2e92"/>
+            <text x="60" y="104" text-anchor="middle" fill="#ffcf4d" font-size="9" font-weight="800" font-family="sans-serif">SEMPRE 1</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Jogos de Azar</span>
+          <button type="button" class="card-title-btn" data-open="14">Dado Viciado de 6 Lados — Edição "Sempre Dá 1"</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">2.201</span></div>
+          <p class="card-desc">Seis faces, seis chances, um resultado. Perfeito para jogos de tabuleiro em família quando alguém precisa perder sem admitir.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">24</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Probabilidade de 1: <strong>100%</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="14">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="14">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="product-card" data-id="15" data-cat="Ocultismo" data-price="54.90" data-rating="4.8" data-best="false">
+        <div class="card-stage" data-open="15">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Vela de Ritual Já Foi">
+            <rect x="48" y="40" width="24" height="56" rx="4" fill="#f3ecfb"/>
+            <path d="M60 40 C56 30, 64 24, 60 16 C66 24, 58 30, 60 40" fill="#ffcf4d"/>
+            <path d="M60 40 C57 33, 63 29, 60 23" fill="#ff2e92"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Ocultismo</span>
+          <button type="button" class="card-title-btn" data-open="15">Vela de Ritual Aromática — Fragrância "Já Foi"</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">1.014</span></div>
+          <p class="card-desc">Combinação olfativa de cera derretida, arrependimento e uma pitada de incenso vencido. Queima-se até o fim, mesmo sem ser acesa.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">54</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Duração: <strong>até você seguir em frente</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="15">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="15">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="product-card" data-id="16" data-cat="Papelaria & Afins" data-price="39.90" data-rating="4.3" data-best="false">
+        <div class="card-stage" data-open="16">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Caderno de Metas Riscado">
+            <rect x="34" y="20" width="52" height="80" rx="4" fill="#5fe3c3" stroke="#0e0616" stroke-width="2.5"/>
+            <line x1="42" y1="40" x2="78" y2="40" stroke="#1d1029" stroke-width="2"/>
+            <line x1="42" y1="52" x2="78" y2="52" stroke="#1d1029" stroke-width="2"/>
+            <line x1="42" y1="64" x2="78" y2="64" stroke="#1d1029" stroke-width="2"/>
+            <line x1="38" y1="34" x2="82" y2="70" stroke="#ff2e92" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Papelaria &amp; Afins</span>
+          <button type="button" class="card-title-btn" data-open="16">Caderno de Metas 2026 — Páginas Já Riscadas de Fábrica</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">648</span></div>
+          <p class="card-desc">Economize tempo e esperança: as 180 páginas já vêm com as metas tachadas e substituídas por "ano que vem". Capa dura para durar além dos planos.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">39</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Metas: <strong>pré-canceladas</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="16">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="16">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="product-card" data-id="17" data-cat="Papelaria & Afins" data-price="19.90" data-rating="4.7" data-best="false">
+        <span class="card-badge badge-choice">Escolha do Subsolo</span>
+        <div class="card-stage" data-open="17">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Chave Reserva Universal">
+            <circle cx="46" cy="60" r="14" fill="none" stroke="#ffcf4d" stroke-width="5"/>
+            <rect x="58" y="56" width="34" height="8" fill="#ffcf4d"/>
+            <rect x="80" y="64" width="6" height="10" fill="#ffcf4d"/>
+            <rect x="88" y="64" width="6" height="14" fill="#ffcf4d"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Papelaria &amp; Afins</span>
+          <button type="button" class="card-title-btn" data-open="17">Chave Reserva Universal (Não Abre Nada, Garantido)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">390</span></div>
+          <p class="card-desc">Encaixa visualmente em qualquer fechadura e gira com confiança total. Taxa de sucesso em abrir portas: cientificamente comprovada como zero.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">19</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Garantia: <strong>frustração eterna</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="17">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="17">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="product-card" data-id="18" data-cat="Jogos de Azar" data-price="69.90" data-rating="4.4" data-best="false">
+        <div class="card-stage" data-open="18">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Roleta Russa de Brinquedo">
+            <circle cx="60" cy="60" r="34" fill="#3a1d54" stroke="#0e0616" stroke-width="2.5"/>
+            <circle cx="60" cy="34" r="6" fill="#170c22"/>
+            <circle cx="82" cy="48" r="6" fill="#170c22"/>
+            <circle cx="82" cy="72" r="6" fill="#170c22"/>
+            <circle cx="60" cy="86" r="6" fill="#170c22"/>
+            <circle cx="38" cy="72" r="6" fill="#170c22"/>
+            <circle cx="38" cy="48" r="6" fill="#170c22"/>
+            <text x="60" y="64" text-anchor="middle" fill="#ffcf4d" font-size="7" font-weight="800" font-family="sans-serif">0 BALAS</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Jogos de Azar</span>
+          <button type="button" class="card-title-btn" data-open="18">Roleta Russa de Brinquedo — Edição Família (Sem Munição, Juramos)</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">877</span></div>
+          <p class="card-desc">Toda a tensão dramática do clássico jogo de sorte, zero risco real. Seis câmaras, zero balas, 100% ansiedade recreativa para a reunião de família.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">69</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Idade recomendada: <strong>18+ emocionalmente</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="18">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="18">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 19 -->
+      <article class="product-card" data-id="19" data-cat="Dermocosméticos" data-price="149.90" data-rating="4.5" data-best="false">
+        <div class="card-stage" data-open="19">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Perfume Decisão Precipitada">
+            <path d="M50 30 h20 v14 h-20 z" fill="#b388ff"/>
+            <path d="M44 44 h32 v50 a16 16 0 0 1 -32 0 z" fill="#1d1029" stroke="#ff2e92" stroke-width="2.5"/>
+            <circle cx="60" cy="70" r="10" fill="none" stroke="#ffcf4d" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Dermocosméticos</span>
+          <button type="button" class="card-title-btn" data-open="19">Perfume Unissex "Decisão Precipitada" (50 ml)</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">1.532</span></div>
+          <p class="card-desc">Notas de adrenalina, um toque de arrependimento matinal e fundo amadeirado de "eu devia ter pensado melhor". Fixação surpreendentemente longa.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">149</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Persistência: <strong>até o próximo extrato</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="19">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="19">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20 -->
+      <article class="product-card" data-id="20" data-cat="Papelaria & Afins" data-price="14.90" data-rating="3.6" data-best="false">
+        <div class="card-stage" data-open="20">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Fósforos Molhados">
+            <rect x="38" y="46" width="44" height="30" rx="3" fill="#ffcf4d" stroke="#0e0616" stroke-width="2"/>
+            <line x1="46" y1="40" x2="50" y2="26" stroke="#d8c9ea" stroke-width="2"/>
+            <line x1="56" y1="40" x2="58" y2="24" stroke="#d8c9ea" stroke-width="2"/>
+            <line x1="66" y1="40" x2="66" y2="24" stroke="#d8c9ea" stroke-width="2"/>
+            <path d="M50 26 q-2 -4 2 -6" stroke="#5fe3c3" stroke-width="2" fill="none"/>
+            <path d="M58 24 q-2 -4 2 -6" stroke="#5fe3c3" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Papelaria &amp; Afins</span>
+          <button type="button" class="card-title-btn" data-open="20">Caixa de Fósforos à Prova d'Água Negativa</button>
+          <div class="card-rating"><span class="stars">★★★☆☆</span><span class="review-count">205</span></div>
+          <p class="card-desc">Tecnologia reversa exclusiva: cada fósforo vem pré-encharcado para garantir que nunca, em hipótese alguma, acenda perto de umidade ou calor.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">14</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Taxa de ignição: <strong>0%</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="20">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="20">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 21 -->
+      <article class="product-card" data-id="21" data-cat="Ocultismo" data-price="44.90" data-rating="4.9" data-best="true">
+        <span class="card-badge badge-best">Mais Vendido</span>
+        <div class="card-stage" data-open="21">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Amuleto da Sorte">
+            <path d="M60 24 L92 60 L60 96 L28 60 Z" fill="#261238" stroke="#ffcf4d" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="14" fill="#b388ff"/>
+            <path d="M60 24 L60 10" stroke="#ad96c9" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Ocultismo</span>
+          <button type="button" class="card-title-btn" data-open="21">Amuleto da Sorte — Garantia de Zero Efeito Comprovado</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">2.890</span></div>
+          <p class="card-desc">Pingente artesanal carregado com boas intenções e nenhuma evidência científica. Acompanha certificado de autenticidade sem validade legal.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">44</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Efeito comprovado: <strong>nenhum</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="21">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="21">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 22 -->
+      <article class="product-card" data-id="22" data-cat="Papelaria & Afins" data-price="29.90" data-rating="4.2" data-best="false">
+        <div class="card-stage" data-open="22">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Kit Resolução de Ano Novo">
+            <rect x="52" y="24" width="8" height="60" rx="3" fill="#ffcf4d" transform="rotate(25 60 54)"/>
+            <path d="M74 28 l8 8 -10 10 -8 -8 z" fill="#ff2e92"/>
+            <rect x="30" y="86" width="60" height="6" rx="3" fill="#3a1d54"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Papelaria &amp; Afins</span>
+          <button type="button" class="card-title-btn" data-open="22">Kit Resolução de Ano Novo — Inclui Apenas a Caneta</button>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="review-count">511</span></div>
+          <p class="card-desc">Tudo que você precisa para escrever suas metas de 2027 e nada do que você precisa para cumpri-las. A caneta é muito boa, pelo menos.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">29</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Disciplina: <strong>não inclusa</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="22">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="22">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 23 -->
+      <article class="product-card" data-id="23" data-cat="Casa & Clima" data-price="119.90" data-rating="3.7" data-best="false">
+        <div class="card-stage" data-open="23">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Extintor Decorativo">
+            <rect x="46" y="38" width="28" height="56" rx="10" fill="#ff2e92" stroke="#0e0616" stroke-width="2.5"/>
+            <rect x="54" y="24" width="12" height="16" rx="3" fill="#170c22"/>
+            <rect x="40" y="52" width="10" height="6" fill="#170c22"/>
+            <text x="60" y="70" text-anchor="middle" fill="#f3ecfb" font-size="7" font-weight="700" font-family="sans-serif">SÓ</text>
+            <text x="60" y="80" text-anchor="middle" fill="#f3ecfb" font-size="7" font-weight="700" font-family="sans-serif">DECORA</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Casa &amp; Clima</span>
+          <button type="button" class="card-title-btn" data-open="23">Extintor de Incêndio Decorativo (Não Aciona, Só Decora)</button>
+          <div class="card-rating"><span class="stars">★★★☆☆</span><span class="review-count">164</span></div>
+          <p class="card-desc">Visual idêntico a um extintor real, perfeito para falsa sensação de segurança na cozinha. Em incêndio real, serve apenas como peso de papel.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">119</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Função extintora: <strong>puramente estética</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="23">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="23">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 24 -->
+      <article class="product-card" data-id="24" data-cat="Pet Shop" data-price="89.90" data-rating="4.7" data-best="true">
+        <span class="card-badge badge-best">Mais Vendido</span>
+        <div class="card-stage" data-open="24">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Bola de Cristal para Gatos">
+            <circle cx="60" cy="54" r="26" fill="#b388ff" opacity="0.35"/>
+            <circle cx="60" cy="54" r="26" fill="none" stroke="#ffcf4d" stroke-width="2.5"/>
+            <ellipse cx="60" cy="92" rx="20" ry="6" fill="#3a1d54"/>
+            <circle cx="52" cy="48" r="2" fill="#0e0616"/>
+            <circle cx="68" cy="48" r="2" fill="#0e0616"/>
+            <path d="M46 60 q14 10 28 0" stroke="#0e0616" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Pet Shop</span>
+          <button type="button" class="card-title-btn" data-open="24">Bola de Cristal para Gatos Preverem o Futuro do Vizinho</button>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="review-count">1.007</span></div>
+          <p class="card-desc">Permite que seu gato finja prever eventos alheios com a mesma precisão de qualquer vidente humano. Base antiderrapante para quedas dramáticas.</p>
+          <div class="price-row"><span class="price-sym">R$</span><span class="price-whole">89</span><span class="price-cents">,90</span></div>
+          <div class="luck-line"><span class="luck-tag"><span class="luck-die">🎲</span>sorte grátis</span><span>Taxa de acerto: <strong>igual ao acaso</strong></span></div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="24">Adicionar ao carrinho</button>
+            <button type="button" class="btn-info" data-open="24">Detalhes</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h2>Nenhum produto improvável encontrado</h2>
+      <p>Mesmo para os nossos padrões de absurdo, essa busca não retornou nada.</p>
+      <button type="button" class="promo-cta" id="emptyResetBtn">Limpar busca e ver os 24 produtos</button>
+    </div>
+  </main>
+
+  <footer>
+    <button type="button" class="back-top-btn" id="backTopBtn">Voltar ao início</button>
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Conheça a bazaar.oseu</h3>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-toast="Sobre nós: um bazar genuíno, só que regido inteiramente pelo acaso.">Sobre a operação</button></li>
+            <li><button type="button" class="footer-link-btn" data-toast="Carreiras: todas as vagas exigem experiência em silêncio absoluto.">Carreiras improváveis</button></li>
+            <li><button type="button" class="footer-link-btn" data-toast="Sustentabilidade: não entregamos nada, logo nossa pegada de carbono é zero.">Sustentabilidade zero</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Colecionáveis</h3>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-toast="Coleção digital: arte de colecionismo ligada aos produtos da loja. Sem promessa de valorização, sem conselho financeiro — é só pra colecionar. Em breve.">Coleção Digital (em breve)</button></li>
+            <li><button type="button" class="footer-link-btn" data-toast="Quando sair, você conecta sua própria carteira e assina sua própria transação. Nunca pedimos sua chave privada.">Como vai funcionar</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Segurança &amp; Privacidade</h3>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-toast="Zero cookies, zero CDNs externos e zero telemetria.">Política de Zero Rastreamento</button></li>
+            <li><button type="button" class="footer-link-btn" data-toast="Este site funciona até com JavaScript desativado no modo Mais Seguro do Tor.">Compatibilidade Tor Safest</button></li>
+            <li><button type="button" class="footer-link-btn" data-toast="Página 100% autocontida — nenhum recurso externo é carregado, em nenhum espelho.">Arquitetura sem dependências</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Atendimento ao Cliente</h3>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-toast="SAC indisponível de segunda a domingo, das 00h às 24h.">Central de Indiferença</button></li>
+            <li><button type="button" class="footer-link-btn" data-toast="Rastreio: seu pacote continua exatamente onde nunca esteve.">Rastrear pedido inexistente</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a class="footer-link-btn" href="legal/termos.html">Termos de Uso</a></li>
+            <li><a class="footer-link-btn" href="legal/privacidade.html">Política de Privacidade</a></li>
+            <li><a class="footer-link-btn" href="legal/reembolso.html">Trocas, Devolução e Reembolso</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 bazaar.oseu — Disponível em .com e .onion. Catálogo fictício e cômico; nenhum item promete o que parece prometer.
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">Detalhes do produto</h2>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-grid">
+          <div class="modal-art" id="modalArt"></div>
+          <div>
+            <div class="card-cat" id="modalCat"></div>
+            <h3 id="modalName" style="font-size:1.1rem; margin-bottom:6px;"></h3>
+            <div class="card-rating"><span class="stars" id="modalStars"></span><span class="review-count" id="modalReviews"></span></div>
+            <div class="price-row" style="margin:8px 0 10px;"><span class="price-sym">R$</span><span class="price-whole" id="modalWhole"></span><span class="price-cents" id="modalCents"></span></div>
+            <p id="modalDesc" style="font-size:0.88rem; color:var(--text-muted);"></p>
+            <ul class="modal-specs" id="modalSpecs"></ul>
+            <div class="modal-review" id="modalReview"></div>
+            <button type="button" class="btn-add" id="modalAddBtn" style="width:100%; padding:10px;">Adicionar ao carrinho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
+    <div class="drawer">
+      <div class="modal-head">
+        <h2>Carrinho de Compras</h2>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot">
+        <div class="subtotal-row">
+          <span>Subtotal (<span id="cartTotalQty">0</span> itens):</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div class="checkout-methods">
+          <button type="button" class="btn-checkout" id="checkoutStripeBtn">Pagar com Cartão</button>
+          <button type="button" class="btn-checkout btn-checkout-alt" id="checkoutPixBtn">Pagar com Pix</button>
+          <button type="button" class="btn-checkout btn-checkout-alt" id="checkoutCryptoBtn">Pagar com Cripto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PRODUCTS = {
+        1: { name: 'Protetor Solar FPS 10.000 para Vampiros (200 ml)', cat: 'Dermocosméticos', price: 189.90, stars: '★★★★★', reviews: '1.428 avaliações', desc: 'Fórmula mineral opaca à base de argamassa leve e cinza vulcânica. Permite caminhadas de até 4 minutos ao meio-dia antes da combustão espontânea.', specs: ['Peso líquido: 200 ml', 'Textura: reboco fino com toque seco', 'Não testado em lobisomens'], reviewAuthor: 'Conde V. (Compra verificada)', reviewText: '"Sobrevivi até a padaria da esquina. Voltei apenas levemente defumado. Recomendo."' },
+        2: { name: 'Comida Vegana Gourmet para Zumbis — Sabor Tofucórtex (1 kg)', cat: 'Mercearia', price: 64.50, stars: '★★★★★', reviews: '892 avaliações', desc: 'Proteína texturizada de soja moldada em formato cerebral com aroma artificial de segunda-feira sem café. 100% livre de crueldade contra humanos.', specs: ['Peso: 1 kg', 'Sabor: Tofucórtex Defumado', 'Validade: irrelevante'], reviewAuthor: 'Usuário Morto-Vivo #404', reviewText: '"Grrrraaahhh... surpreendentemente bem temperado. 5 estrelas."' },
+        3: { name: 'Passagem Aérea Econômica para a Lua (Somente Ida)', cat: 'Turismo Espacial', price: 4990.00, stars: '★★★★☆', reviews: '314 avaliações', desc: 'Assento do meio, sem bagagem despachada e sem retorno previsto. Serviço de bordo inclui 1 (um) amendoim embalado a vácuo.', specs: ['Embarque: Terminal 9 (atrás da padaria)', 'Traje espacial: vendido separadamente', 'Remarcação: indisponível'], reviewAuthor: 'Astronauta Amador', reviewText: '"Vista excelente. Tirei 1 estrela porque não tinha tomada USB no assento."' },
+        4: { name: 'Água Desidratada em Pó — Pote Econômico (500 g)', cat: 'Bebidas', price: 49.90, stars: '★★★★★', reviews: '3.105 avaliações', desc: 'Basta adicionar 1 litro de água filtrada para obter exatamente 1 litro de água em temperatura ambiente. Zero calorias e zero sentido.', specs: ['Rendimento: proporcional à água que você já tem', 'Embalagem: hermética e vazia', 'Origem: evaporação controlada'], reviewAuthor: 'Marina S.', reviewText: '"Segui as instruções à risca e ficou com gosto idêntico ao da água da minha torneira."' },
+        5: { name: 'Coleira Ajustável para Peixe Dourado (Guia 1,5 m)', cat: 'Pet Shop', price: 37.00, stars: '★★★★★', reviews: '519 avaliações', desc: 'Leve seu peixe para passear sem constrangimentos. Fivela em aço inoxidável resistente à umidade e ao julgamento dos vizinhos.', specs: ['Comprimento da guia: 1,5 m', 'Fecho: micro-engate rápido', 'Aquário portátil não incluso'], reviewAuthor: 'Carlos M.', reviewText: '"O peixe não reclamou em nenhum momento do passeio."' },
+        6: { name: 'Guarda-Chuva Executivo com Teto Solar Panorâmico', cat: 'Casa & Clima', price: 129.00, stars: '★★★★☆', reviews: '741 avaliações', desc: 'Abertura superior de 28 cm para apreciar a chuva caindo diretamente sobre sua cabeça com design sóbrio e corporativo.', specs: ['Diâmetro aberto: 105 cm', 'Abertura central: 28 cm', 'Cabo ergonômico antiderrapante'], reviewAuthor: 'Roberto F.', reviewText: '"Protege os ombros com maestria enquanto mantém o cabelo perfeitamente encharcado."' },
+        7: { name: 'Sinal de Wi-Fi Engarrafado 5 GHz Orgânico (300 ml)', cat: 'Eletrônicos', price: 84.90, stars: '★★★★★', reviews: '2.044 avaliações', desc: 'Colhido manualmente em cafeterias movimentadas. Destampe perto do roteador para ganhar até 2 segundos de falsa esperança.', specs: ['Frequência nominal: 5 GHz (alegadamente)', 'Volume: 300 ml de ar ambiente', 'Não requer senha'], reviewAuthor: 'Analista de Redes', reviewText: '"O ping continuou em 400 ms, mas o frasco ficou ótimo na estante."' },
+        8: { name: 'Manual de Instruções de Como Ler Este Manual (Capa Comum)', cat: 'Livros', price: 58.00, stars: '★★★★★', reviews: '612 avaliações', desc: '420 páginas explicando, passo a passo, como segurar o livro e virar a página seguinte. Prefácio escrito por alguém que ainda está na página 3.', specs: ['Páginas: 420', 'Idioma: Português burocrático', 'ISBN: inexistente'], reviewAuthor: 'Leitor Dedicado', reviewText: '"Só consegui terminar o capítulo 1 depois de comprar o guia complementar."' },
+        9: { name: 'Despertador Silencioso Ultra-Quiet para Sono Profundo', cat: 'Casa & Clima', price: 114.90, stars: '★★★★★', reviews: '1.870 avaliações', desc: 'Não emite som, não vibra e não acende nenhuma luz no horário programado. Garante 100% de paz matinal e atrasos consistentes.', specs: ['Nível de ruído: 0 dB garantidos', 'Alimentação: 2 pilhas AA (não usadas)', 'Função soneca: eterna'], reviewAuthor: 'Juliana P.', reviewText: '"Nunca dormi tão bem. Fui demitida na terça-feira, mas acordada com serenidade."' },
+        10: { name: 'Adaptador USB-C para Mangueira de Jardim (Alta Vazão)', cat: 'Eletrônicos', price: 72.90, stars: '★★★★☆', reviews: '408 avaliações', desc: 'Transfere até 40 litros por minuto diretamente para a porta de carregamento do notebook. Garantia anulada antes da abertura.', specs: ['Conector A: USB-C macho', 'Conector B: Rosca 3/4 polegada', 'Taxa de transferência: 40 L/min'], reviewAuthor: 'Técnico de TI', reviewText: '"Resolveu o problema de superaquecimento do laptop de forma definitiva."' },
+        11: { name: 'Pedra de Estimação Recondicionada (Seminova, Adestrada)', cat: 'Pet Shop', price: 29.90, stars: '★★★★★', reviews: '4.210 avaliações', desc: 'Já treinada para ficar parada. Pode apresentar pequenas marcas de existência geológica. Não requer ração, vacinas nem afeto.', specs: ['Peso médio: 340 g', 'Idade aproximada: 4 milhões de anos', 'Nível de obediência: 10/10'], reviewAuthor: 'Beatriz L.', reviewText: '"Coloquei na sala há 6 meses e ela não saiu do lugar nem uma vez. Impecável."' },
+        12: { name: 'Paciência em Cápsulas — Caixa Lacrada com 0 Unidades', cat: 'Saúde', price: 99.90, stars: '★★★★★', reviews: '5.390 avaliações', desc: 'Embalagem profissional contendo absolutamente nada. Desenvolvida para reuniões às 8h de segunda-feira que poderiam ser um e-mail.', specs: ['Conteúdo: 0 cápsulas', 'Efeito colateral: lucidez imediata', 'Venda livre sem receita'], reviewAuthor: 'Gerente de Projetos', reviewText: '"Comprei 3 caixas. Acabaram exatamente no momento em que abri."' },
+        13: { name: 'Baralho de Tarô Só Com a Carta da Morte (78 Cópias Idênticas)', cat: 'Ocultismo', price: 79.90, stars: '★★★★☆', reviews: '733 avaliações', desc: 'Edição de colecionador com as 78 cartas sendo exatamente a mesma: A Morte, de frente. Qualquer tiragem de três cartas resulta no mesmo conselho profundo e nada reconfortante.', specs: ['78 cartas: todas "A Morte" (XIII)', 'Acabamento: fosco, para esconder lágrimas', 'Guia de interpretação: inexistente, você já sabe'], reviewAuthor: 'Tarólogo Cético', reviewText: '"Fiz a tiragem do amor, do dinheiro e da saúde. Resultado idêntico nas três. Pelo menos é consistente."' },
+        14: { name: 'Dado Viciado de 6 Lados — Edição "Sempre Dá 1"', cat: 'Jogos de Azar', price: 24.90, stars: '★★★★★', reviews: '2.201 avaliações', desc: 'Seis faces, seis chances, um resultado. Perfeito para jogos de tabuleiro em família quando alguém precisa perder de propósito sem admitir.', specs: ['Material: resina pesada', 'Probabilidade de tirar 1: 100%', 'Probabilidade de qualquer outro número: 0%'], reviewAuthor: 'Jogador Frustrado', reviewText: '"Jogamos Monopoly por 6 horas. Fui para a prisão seis vezes. Zero coincidências."' },
+        15: { name: 'Vela de Ritual Aromática — Fragrância "Já Foi"', cat: 'Ocultismo', price: 54.90, stars: '★★★★★', reviews: '1.014 avaliações', desc: 'Combinação olfativa de cera derretida, arrependimento e uma pitada de incenso vencido. Queima-se sozinha até o fim, mesmo sem ser acesa.', specs: ['Duração: até você decidir seguir em frente', 'Fragrância: notas de nostalgia e cinzas', 'Recomendação: não reacender relacionamentos próximos à chama'], reviewAuthor: 'Bruxa de Apartamento', reviewText: '"Acendi pensando no meu ex. A vela apagou sozinha em 3 segundos. Simbólico."' },
+        16: { name: 'Caderno de Metas 2026 — Páginas Já Riscadas de Fábrica', cat: 'Papelaria & Afins', price: 39.90, stars: '★★★★☆', reviews: '648 avaliações', desc: 'Economize tempo e esperança: todas as 180 páginas já vêm com as metas tachadas e substituídas por "ano que vem". Capa dura para durar além dos seus planos.', specs: ['180 páginas pré-riscadas', 'Seção de metas: preenchida e já cancelada', 'Elástico: resistente, assim como seus padrões'], reviewAuthor: 'Planejador Compulsivo', reviewText: '"Economizei o trabalho de desistir manualmente. Cinco estrelas pela praticidade."' },
+        17: { name: 'Chave Reserva Universal (Não Abre Nada, Garantido)', cat: 'Papelaria & Afins', price: 19.90, stars: '★★★★★', reviews: '390 avaliações', desc: 'Encaixa visualmente em qualquer fechadura e gira com confiança total. Taxa de sucesso em abrir portas: cientificamente comprovada como zero.', specs: ['Compatibilidade: nenhuma, por design', 'Acabamento: latão escovado e falsas esperanças', 'Garantia: eterna frustração'], reviewAuthor: 'Síndico Exausto', reviewText: '"Testei em 14 portas do prédio. Nenhuma abriu. Funciona exatamente como anunciado."' },
+        18: { name: 'Roleta Russa de Brinquedo — Edição Família (Sem Munição, Juramos)', cat: 'Jogos de Azar', price: 69.90, stars: '★★★★☆', reviews: '877 avaliações', desc: 'Toda a tensão dramática do clássico jogo de sorte, zero risco real. Seis câmaras, zero balas, 100% ansiedade recreativa para a próxima reunião de família.', specs: ['Material: plástico resistente a julgamento', 'Câmaras: 6, todas vazias (prometido em contrato)', 'Idade recomendada: acima de 18, emocionalmente'], reviewAuthor: 'Pai de Família Competitivo', reviewText: '"Jogamos no Natal para decidir quem lava a louça. Ninguém se feriu, mas duas pessoas ainda não se falam."' },
+        19: { name: 'Perfume Unissex "Decisão Precipitada" (50 ml)', cat: 'Dermocosméticos', price: 149.90, stars: '★★★★★', reviews: '1.532 avaliações', desc: 'Notas de adrenalina, um toque de arrependimento matinal e fundo amadeirado de "eu devia ter pensado melhor". Fixação surpreendentemente longa.', specs: ['Volume: 50 ml', 'Família olfativa: impulsiva', 'Persistência: até o próximo extrato bancário'], reviewAuthor: 'Comprador Impulsivo Reformado', reviewText: '"Usei para uma entrevista de emprego. Consegui a vaga e me arrependi dela na mesma semana. Combina perfeitamente."' },
+        20: { name: 'Caixa de Fósforos à Prova d\'Água Negativa', cat: 'Papelaria & Afins', price: 14.90, stars: '★★★☆☆', reviews: '205 avaliações', desc: 'Tecnologia reversa exclusiva: cada fósforo vem pré-encharcado para garantir que nunca, em hipótese alguma, acenda perto de umidade, calor ou vontade.', specs: ['Conteúdo: 40 unidades úmidas', 'Taxa de ignição: 0%', 'Ideal para: situações onde fogo seria uma péssima ideia'], reviewAuthor: 'Acampante Precavido', reviewText: '"Perfeito para quem quer fingir que tentou fazer fogueira."' },
+        21: { name: 'Amuleto da Sorte — Garantia de Zero Efeito Comprovado', cat: 'Ocultismo', price: 44.90, stars: '★★★★★', reviews: '2.890 avaliações', desc: 'Pingente artesanal carregado com boas intenções e nenhuma evidência científica. Acompanha certificado de autenticidade sem validade legal.', specs: ['Material: metal não-identificado', 'Energia: alegada', 'Efeito comprovado em testes: nenhum'], reviewAuthor: 'Supersticioso Assumido', reviewText: '"Usei na loteria. Não ganhei nada, mas me senti ótimo perdendo."' },
+        22: { name: 'Kit Resolução de Ano Novo — Inclui Apenas a Caneta', cat: 'Papelaria & Afins', price: 29.90, stars: '★★★★☆', reviews: '511 avaliações', desc: 'Tudo que você precisa para escrever suas metas de 2027 e nada do que você precisa para cumpri-las. A caneta é muito boa, pelo menos.', specs: ['Itens inclusos: 1 caneta', 'Itens NÃO inclusos: disciplina, tempo, motivação', 'Tinta: dura mais que a motivação média'], reviewAuthor: 'Otimista de Janeiro', reviewText: '"A caneta escreve muito bem. É literalmente a única coisa que funcionou este ano."' },
+        23: { name: 'Extintor de Incêndio Decorativo (Não Aciona, Só Decora)', cat: 'Casa & Clima', price: 119.90, stars: '★★★☆☆', reviews: '164 avaliações', desc: 'Visual idêntico a um extintor real, perfeito para transmitir falsa sensação de segurança na cozinha. Em caso de incêndio real, serve apenas como peso de papel.', specs: ['Pressão interna: nenhuma', 'Função extintora: puramente estética', 'Vem com adesivo "Inspecionado" (decorativo)'], reviewAuthor: 'Decorador de Interiores', reviewText: '"Combina perfeitamente com a estante. Nunca testamos em fogo real e pretendemos continuar assim."' },
+        24: { name: 'Bola de Cristal para Gatos Preverem o Futuro do Vizinho', cat: 'Pet Shop', price: 89.90, stars: '★★★★★', reviews: '1.007 avaliações', desc: 'Permite que seu gato finja prever eventos alheios com o mesmo nível de precisão de qualquer vidente humano. Base antiderrapante para quedas dramáticas inevitáveis.', specs: ['Diâmetro: 10 cm', 'Taxa de acerto nas previsões: igual à do acaso', 'Resistente a quedas (do gato, derrubando de propósito)'], reviewAuthor: 'Tutor de Gato Místico', reviewText: '"Meu gato derrubou a bola três vezes em uma hora. Interpreto isso como um presságio."' }
+      };
+
+      const state = {
+        cat: 'Todos',
+        query: '',
+        onlyBest: false,
+        sort: 'featured',
+        cart: {},
+        activeModalId: null
+      };
+
+      const grid = document.getElementById('productGrid');
+      const cards = Array.from(grid.querySelectorAll('.product-card'));
+      const resultsCount = document.getElementById('resultsCount');
+      const emptyState = document.getElementById('emptyState');
+      const searchForm = document.getElementById('searchForm');
+      const searchInput = document.getElementById('searchInput');
+      const searchCatSelect = document.getElementById('searchCatSelect');
+      const sortSelect = document.getElementById('sortSelect');
+      const catStrip = document.getElementById('catStrip');
+      const cartCount = document.getElementById('cartCount');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartBody = document.getElementById('cartBody');
+      const cartTotalQty = document.getElementById('cartTotalQty');
+      const cartSubtotal = document.getElementById('cartSubtotal');
+      const detailModal = document.getElementById('detailModal');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function formatBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      function applyFiltersAndSort() {
+        const q = state.query.trim().toLowerCase();
+        const visibleCards = [];
+
+        cards.forEach(function (card) {
+          const id = card.getAttribute('data-id');
+          const cat = card.getAttribute('data-cat');
+          const isBest = card.getAttribute('data-best') === 'true';
+          const text = (PRODUCTS[id].name + ' ' + PRODUCTS[id].desc + ' ' + cat).toLowerCase();
+
+          const matchCat = state.cat === 'Todos' || cat === state.cat;
+          const matchQuery = !q || text.indexOf(q) !== -1;
+          const matchBest = !state.onlyBest || isBest;
+
+          if (matchCat && matchQuery && matchBest) {
+            card.classList.remove('hidden');
+            visibleCards.push(card);
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        visibleCards.sort(function (a, b) {
+          if (state.sort === 'price-asc') {
+            return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+          }
+          if (state.sort === 'price-desc') {
+            return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+          }
+          if (state.sort === 'rating-desc') {
+            return parseFloat(b.getAttribute('data-rating')) - parseFloat(a.getAttribute('data-rating'));
+          }
+          return parseInt(a.getAttribute('data-id'), 10) - parseInt(b.getAttribute('data-id'), 10);
+        });
+
+        visibleCards.forEach(function (card) {
+          grid.appendChild(card);
+        });
+
+        const n = visibleCards.length;
+        if (n === 0) {
+          resultsCount.innerHTML = 'Nenhum resultado encontrado';
+          emptyState.classList.add('visible');
+        } else {
+          emptyState.classList.remove('visible');
+          const label = state.onlyBest ? 'mais vendidos' : 'resultados regidos pelo azar';
+          resultsCount.innerHTML = 'Mostrando <strong>1–' + n + ' de ' + n + '</strong> ' + label;
+        }
+
+        Array.from(catStrip.querySelectorAll('.cat-pill')).forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-cat') === state.cat && !state.onlyBest);
+        });
+        searchCatSelect.value = state.cat;
+      }
+
+      function addToCart(id) {
+        state.cart[id] = (state.cart[id] || 0) + 1;
+        renderCart();
+        showToast('Adicionado ao carrinho: ' + PRODUCTS[id].name);
+      }
+
+      function renderCart() {
+        const ids = Object.keys(state.cart).filter(function (id) { return state.cart[id] > 0; });
+        let totalQty = 0;
+        let subtotal = 0;
+
+        if (ids.length === 0) {
+          cartBody.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem; padding:12px 0;">Seu carrinho está tão vazio quanto nossa caixa de Paciência em Cápsulas.</p>';
+        } else {
+          cartBody.innerHTML = ids.map(function (id) {
+            const p = PRODUCTS[id];
+            const qty = state.cart[id];
+            totalQty += qty;
+            subtotal += p.price * qty;
+            return (
+              '<div class="cart-item">' +
+                '<div>' +
+                  '<div class="cart-item-title">' + p.name + '</div>' +
+                  '<div class="cart-item-price">' + formatBRL(p.price * qty) + '</div>' +
+                  '<div class="qty-controls">' +
+                    '<button type="button" class="qty-btn" data-dec="' + id + '" aria-label="Diminuir">-</button>' +
+                    '<span>' + qty + '</span>' +
+                    '<button type="button" class="qty-btn" data-inc="' + id + '" aria-label="Aumentar">+</button>' +
+                    '<button type="button" class="remove-btn" data-rem="' + id + '">Remover</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        cartCount.textContent = String(totalQty);
+        cartTotalQty.textContent = String(totalQty);
+        cartSubtotal.textContent = formatBRL(subtotal);
+      }
+
+      function openModal(id) {
+        const p = PRODUCTS[id];
+        const card = grid.querySelector('.product-card[data-id="' + id + '"]');
+        const svgMarkup = card ? card.querySelector('.card-stage').innerHTML : '';
+        const parts = p.price.toFixed(2).split('.');
+
+        state.activeModalId = id;
+        document.getElementById('modalArt').innerHTML = svgMarkup;
+        document.getElementById('modalCat').textContent = p.cat;
+        document.getElementById('modalName').textContent = p.name;
+        document.getElementById('modalStars').textContent = p.stars;
+        document.getElementById('modalReviews').textContent = p.reviews;
+        document.getElementById('modalWhole').textContent = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        document.getElementById('modalCents').textContent = ',' + parts[1];
+        document.getElementById('modalDesc').textContent = p.desc;
+        document.getElementById('modalSpecs').innerHTML = p.specs.map(function (s) {
+          return '<li>' + s + '</li>';
+        }).join('');
+        document.getElementById('modalReview').innerHTML =
+          '<strong>' + p.reviewAuthor + '</strong>' + p.reviewText;
+
+        detailModal.classList.add('open');
+      }
+
+      function resetAllFilters() {
+        state.cat = 'Todos';
+        state.query = '';
+        state.onlyBest = false;
+        state.sort = 'featured';
+        searchInput.value = '';
+        sortSelect.value = 'featured';
+        applyFiltersAndSort();
+      }
+
+      grid.addEventListener('click', function (e) {
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) {
+          addToCart(addBtn.getAttribute('data-add'));
+          return;
+        }
+        const openEl = e.target.closest('[data-open]');
+        if (openEl) {
+          openModal(openEl.getAttribute('data-open'));
+        }
+      });
+
+      catStrip.addEventListener('click', function (e) {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        state.cat = btn.getAttribute('data-cat');
+        state.onlyBest = false;
+        applyFiltersAndSort();
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.cat = searchCatSelect.value;
+        state.query = searchInput.value;
+        state.onlyBest = false;
+        applyFiltersAndSort();
+      });
+
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value;
+        applyFiltersAndSort();
+      });
+
+      searchCatSelect.addEventListener('change', function () {
+        state.cat = searchCatSelect.value;
+        state.onlyBest = false;
+        applyFiltersAndSort();
+      });
+
+      sortSelect.addEventListener('change', function () {
+        state.sort = sortSelect.value;
+        applyFiltersAndSort();
+      });
+
+      document.getElementById('filterBestBtn').addEventListener('click', function () {
+        state.cat = 'Todos';
+        state.query = '';
+        searchInput.value = '';
+        state.onlyBest = true;
+        applyFiltersAndSort();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('brandResetBtn').addEventListener('click', function () {
+        resetAllFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('backTopBtn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('deliverInfoBtn').addEventListener('click', function () {
+        showToast('Disponível em bazaar.oseu (.com, clearnet) e no endereço .onion (Tor v3).');
+      });
+
+      document.getElementById('accountBtn').addEventListener('click', function () {
+        showToast('Conta Inexistente: nenhum dado pessoal é coletado por padrão.');
+      });
+
+      document.getElementById('ordersBtn').addEventListener('click', function () {
+        showToast('Histórico de pedidos: vazio por design de privacidade.');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', function () {
+        detailModal.classList.remove('open');
+      });
+
+      detailModal.addEventListener('click', function (e) {
+        if (e.target === detailModal) detailModal.classList.remove('open');
+      });
+
+      document.getElementById('modalAddBtn').addEventListener('click', function () {
+        if (state.activeModalId) {
+          addToCart(state.activeModalId);
+          detailModal.classList.remove('open');
+        }
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', function () {
+        renderCart();
+        cartDrawer.classList.add('open');
+      });
+
+      document.getElementById('closeCartBtn').addEventListener('click', function () {
+        cartDrawer.classList.remove('open');
+      });
+
+      cartDrawer.addEventListener('click', function (e) {
+        if (e.target === cartDrawer) cartDrawer.classList.remove('open');
+      });
+
+      cartBody.addEventListener('click', function (e) {
+        const inc = e.target.closest('[data-inc]');
+        const dec = e.target.closest('[data-dec]');
+        const rem = e.target.closest('[data-rem]');
+        if (inc) {
+          const id = inc.getAttribute('data-inc');
+          state.cart[id] = (state.cart[id] || 0) + 1;
+          renderCart();
+        } else if (dec) {
+          const id = dec.getAttribute('data-dec');
+          state.cart[id] = Math.max(0, (state.cart[id] || 0) - 1);
+          if (state.cart[id] === 0) delete state.cart[id];
+          renderCart();
+        } else if (rem) {
+          delete state.cart[rem.getAttribute('data-rem')];
+          renderCart();
+        }
+      });
+
+      function cartItemsPayload() {
+        return Object.keys(state.cart)
+          .filter(function (id) { return state.cart[id] > 0; })
+          .map(function (id) { return { id: Number(id), qty: state.cart[id] }; });
+      }
+
+      function startCheckout(endpoint, label) {
+        const items = cartItemsPayload();
+        if (items.length === 0) {
+          showToast('Adicione pelo menos um item antes de fechar o pedido.');
+          return;
+        }
+        showToast('Abrindo pagamento via ' + label + '...');
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        })
+          .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+          .then(function (result) {
+            if (result.ok && result.data.url) {
+              window.location.href = result.data.url;
+              return;
+            }
+            showToast((result.data && result.data.error) || ('Pagamento via ' + label + ' indisponível no momento.'));
+          })
+          .catch(function () {
+            showToast('Não foi possível contatar o servidor de pagamento.');
+          });
+      }
+
+      document.getElementById('checkoutStripeBtn').addEventListener('click', function () {
+        startCheckout('/api/checkout/stripe', 'cartão');
+      });
+      document.getElementById('checkoutPixBtn').addEventListener('click', function () {
+        startCheckout('/api/checkout/pix', 'Pix');
+      });
+      document.getElementById('checkoutCryptoBtn').addEventListener('click', function () {
+        startCheckout('/api/checkout/crypto', 'cripto');
+      });
+
+      document.querySelectorAll('[data-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-toast'));
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          detailModal.classList.remove('open');
+          cartDrawer.classList.remove('open');
+        }
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "name": "bazaar-oseu-server",
   "version": "0.1.0",
   "private": true,
-  "description": "Custom backend for bazaar.oseu / Bizarre Bazaar — Stripe wired, Pix and crypto scaffolded.",
+  "description": "Custom backend for bazaar.oseu / Bizarre Bazaar — Stripe and Pix wired, crypto scaffolded.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -11,6 +11,7 @@
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "mercadopago": "^3.7.0",
     "stripe": "^16.0.0"
   }
 }

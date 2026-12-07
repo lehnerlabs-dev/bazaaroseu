@@ -1,6 +1,6 @@
 // bazaar.oseu / Bizarre Bazaar — custom backend.
-// No SaaS checkout platform: this talks to Stripe directly, with clearly
-// marked integration points for Pix (Mercado Pago) and crypto (BTCPay Server).
+// No SaaS checkout platform: this talks to Stripe and Mercado Pago (Pix)
+// directly, with a clearly marked integration point for crypto (BTCPay Server).
 //
 // Prices always come from products.json on the server — never trust a price
 // the client sends, or anyone could buy a R$4.990 moon ticket for R$0,01.
@@ -16,6 +16,11 @@ const productById = new Map(PRODUCTS.map((p) => [p.id, p]));
 
 const stripe = process.env.STRIPE_SECRET_KEY
   ? require('stripe')(process.env.STRIPE_SECRET_KEY)
+  : null;
+
+const mercadopago = process.env.MERCADOPAGO_ACCESS_TOKEN ? require('mercadopago') : null;
+const mpClient = mercadopago
+  ? new mercadopago.MercadoPagoConfig({ accessToken: process.env.MERCADOPAGO_ACCESS_TOKEN })
   : null;
 
 const PORT = process.env.PORT || 3000;
@@ -110,30 +115,82 @@ function handleStripeWebhook(req, res) {
 }
 
 // ---------------------------------------------------------------------
-// Pix — placeholder integration point (Mercado Pago recommended).
-// Swap the body of this function for a real call to the PSP's "create
-// Pix charge" endpoint once that account exists; keep resolveCart() as
-// the source of truth for the amount.
+// Pix — Mercado Pago Checkout Pro. Creates a payment preference
+// restricted to Pix (bank_transfer) only — cards and boleto excluded,
+// since those already have their own buttons — and returns a redirect
+// URL, same shape as the Stripe route above. Mercado Pago notifies
+// /api/webhooks/mercadopago on payment status changes.
 // ---------------------------------------------------------------------
 app.post('/api/checkout/pix', async (req, res) => {
+  if (!mpClient) {
+    return res.status(503).json({ error: 'Pix não configurado (defina MERCADOPAGO_ACCESS_TOKEN no .env).' });
+  }
   try {
-    const { total } = resolveCart(req.body.items);
-    if (!process.env.MERCADOPAGO_ACCESS_TOKEN) {
-      return res.status(503).json({
-        error: 'Pix ainda não configurado. Defina MERCADOPAGO_ACCESS_TOKEN no .env e implemente a chamada real aqui.',
-        wouldCharge: total,
-      });
-    }
-    // Real implementation goes here: POST to the Mercado Pago "Pix
-    // payment" API with amount = total, then return the returned
-    // QR code (qr_code_base64) and copy-paste code (qr_code) to the
-    // frontend. The frontend polls GET /api/checkout/pix/:id for status,
-    // or you register a webhook with Mercado Pago that calls
-    // recordPaidOrder() the same way the Stripe webhook does.
-    res.status(501).json({ error: 'Integração Pix real ainda não implementada.' });
+    const { resolved } = resolveCart(req.body.items);
+    const preference = new mercadopago.Preference(mpClient);
+    const result = await preference.create({
+      body: {
+        items: resolved.map(({ product, quantity }) => ({
+          title: product.name,
+          quantity,
+          unit_price: product.price,
+          currency_id: 'BRL',
+        })),
+        payment_methods: {
+          excluded_payment_types: [
+            { id: 'credit_card' },
+            { id: 'debit_card' },
+            { id: 'ticket' },
+            { id: 'atm' },
+          ],
+        },
+        back_urls: {
+          success: `${SITE_URL}/?checkout=success`,
+          failure: `${SITE_URL}/?checkout=failure`,
+          pending: `${SITE_URL}/?checkout=pending`,
+        },
+        auto_return: 'approved',
+        notification_url: `${SITE_URL}/api/webhooks/mercadopago`,
+      },
+    });
+    res.json({ url: result.init_point });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
+});
+
+app.post('/api/webhooks/mercadopago', express.json(), async (req, res) => {
+  const dataId = req.query['data.id'] || req.query.id || (req.body.data && req.body.data.id);
+  const topic = req.query.type || req.query.topic || req.body.type;
+
+  // Same spirit as the Stripe webhook above: verify before trusting anything.
+  if (process.env.MERCADOPAGO_WEBHOOK_SECRET) {
+    try {
+      mercadopago.WebhookSignatureValidator.validate({
+        xSignature: req.headers['x-signature'],
+        xRequestId: req.headers['x-request-id'],
+        dataId,
+        secret: process.env.MERCADOPAGO_WEBHOOK_SECRET,
+        toleranceSeconds: 300,
+      });
+    } catch (err) {
+      return res.status(400).send(`Assinatura inválida: ${err.message}`);
+    }
+  }
+
+  try {
+    if (topic === 'payment' && dataId && mpClient) {
+      const payment = new mercadopago.Payment(mpClient);
+      const data = await payment.get({ id: dataId });
+      if (data.status === 'approved') {
+        recordPaidOrder({ provider: 'mercadopago', reference: String(data.id), amount: data.transaction_amount });
+      }
+    }
+  } catch (err) {
+    console.error('Erro ao processar webhook do Mercado Pago:', err.message);
+  }
+
+  res.json({ received: true });
 });
 
 // ---------------------------------------------------------------------
